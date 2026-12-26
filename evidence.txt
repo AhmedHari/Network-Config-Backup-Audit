@@ -1,0 +1,35 @@
+test_baseline (test_audit.Tests.test_baseline) ... ok
+test_different_device (test_audit.Tests.test_different_device) ... ok
+test_drift (test_audit.Tests.test_drift) ... ok
+test_integrity_mode (test_audit.Tests.test_integrity_mode) ... ok
+test_invalid_device (test_audit.Tests.test_invalid_device) ... ok
+test_multiple_vty (test_audit.Tests.test_multiple_vty) ... ok
+test_redaction (test_audit.Tests.test_redaction) ... ok
+test_secret_changes_hidden (test_audit.Tests.test_secret_changes_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK
+SHA256 c27eeab9e192677489a96220fdedb99aaf5bdf1f4a74745778ed28ab55442282 b7b38f748d30d5d1758fb9c873dcf09ccb9aec848f8dae02150df03801cc84b6
+--- baseline
++++ current
+@@ -2,10 +2,9 @@
+ service timestamps log datetime msec
+ ip ssh version 2
+ no ip http server
+-logging host 192.0.2.50
+ ! [REDACTED credential-bearing line]
+ !
+ line vty 0 4
+  login local
+- transport input ssh
++ transport input telnet ssh
+ !
+
+PASS SSH version 2
+FAIL VTY blocks SSH only
+PASS VTY local login
+PASS Plain HTTP disabled
+REVIEW Remote syslog destination
+PASS Log timestamps
